@@ -4,7 +4,7 @@
   "metadata": {
     "colab": {
       "provenance": [],
-      "authorship_tag": "ABX9TyPdntWvXTtYOiQQ3zQJjMsT",
+      "authorship_tag": "ABX9TyPkpzJtnJLQunXSB/wBuia0",
       "include_colab_link": true
     },
     "kernelspec": {
@@ -41,7 +41,7 @@
         "id": "15r-VcJAacTG",
         "outputId": "5750257f-06e7-4a1b-ed6c-f6543d46d41a"
       },
-      "execution_count": 26,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -248,6 +248,15 @@
     },
     {
       "cell_type": "code",
+      "source": [],
+      "metadata": {
+        "id": "f_S64bQPHtgj"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
       "source": [
         "import os\n",
         "\n",
@@ -260,7 +269,7 @@
         "id": "W3x5ZQj1aqrj",
         "outputId": "4819944d-9b57-43dc-dc0c-3ddc4e715562"
       },
-      "execution_count": 27,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -286,7 +295,7 @@
         "id": "B-8kfbsea4q6",
         "outputId": "93a4059e-f9e2-48f9-e82c-4d73c69a5c2b"
       },
-      "execution_count": 28,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -511,7 +520,7 @@
         "id": "o_oVD5V_bJGG",
         "outputId": "77364696-2605-4def-a702-c5ed2aa42407"
       },
-      "execution_count": 29,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -538,7 +547,7 @@
         "id": "uV-emYurbJJg",
         "outputId": "a6eed60a-b1c6-4244-a827-abf3c8c59223"
       },
-      "execution_count": 30,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -580,7 +589,7 @@
         "id": "fggVIT8wbShp",
         "outputId": "ce97c471-a108-445c-90c5-c5cfca730466"
       },
-      "execution_count": 31,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -622,7 +631,7 @@
         "id": "tpQj93e9bSlE",
         "outputId": "46ca93d3-0abf-44ca-e280-73a5f1e5d003"
       },
-      "execution_count": 32,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -674,7 +683,7 @@
         "id": "OJDIHEwnbelu",
         "outputId": "41323516-ff76-45e6-c460-a61c36d1333e"
       },
-      "execution_count": 33,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -804,7 +813,7 @@
         "id": "RKOjKXLmberU",
         "outputId": "b9711f63-9cfd-4d43-a8ed-d10eaafa6ac1"
       },
-      "execution_count": 34,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -865,7 +874,7 @@
         "id": "PAK6eKOub0mU",
         "outputId": "3784dc20-039a-4c84-eb0c-c38954296d6c"
       },
-      "execution_count": 35,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -955,7 +964,7 @@
         "id": "XF2kMZKGb0py",
         "outputId": "4c417eba-a669-4305-90d1-8d4346ac0778"
       },
-      "execution_count": 36,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1003,7 +1012,7 @@
         "id": "5rxsNLxBbStk",
         "outputId": "b9dcab37-743d-451e-e001-2eb506a64352"
       },
-      "execution_count": 37,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1048,7 +1057,7 @@
         "id": "Ze4Z4xEccAz7",
         "outputId": "1a0da70a-1ea4-4da6-c995-30ac44307f39"
       },
-      "execution_count": 38,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1094,7 +1103,7 @@
         "id": "X6xPxnrEcA2Y",
         "outputId": "feea79e9-4189-4f72-a36c-b7a86526e7ec"
       },
-      "execution_count": 39,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1135,7 +1144,7 @@
       "metadata": {
         "id": "h_t2dUuOcTsv"
       },
-      "execution_count": 40,
+      "execution_count": null,
       "outputs": []
     },
     {
@@ -1162,7 +1171,7 @@
         "id": "DXkyhjrScTyS",
         "outputId": "6d79cff7-b207-40d2-8341-ab2874c9b86c"
       },
-      "execution_count": 41,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1205,7 +1214,7 @@
         "id": "K13-QNnzcT6_",
         "outputId": "d1d3d512-4d22-4a6c-ff7f-8e133f61119d"
       },
-      "execution_count": 42,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1250,7 +1259,7 @@
         "id": "dbRm8dWgcic8",
         "outputId": "a13868f4-b8fa-4712-ed1d-8fcb6e105697"
       },
-      "execution_count": 43,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1305,7 +1314,7 @@
         "id": "ktatJoxlcifk",
         "outputId": "a890be30-8ec2-49f0-821f-68b57be6fed8"
       },
-      "execution_count": 44,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "display_data",
@@ -1383,7 +1392,7 @@
         "id": "hN3k66INcijE",
         "outputId": "753abc62-fc94-47d2-f062-f8a27c3eab9c"
       },
-      "execution_count": 45,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1432,7 +1441,7 @@
         "id": "7qjwL_UgcA5s",
         "outputId": "c0570453-8924-45b5-ebfc-b259241f12fc"
       },
-      "execution_count": 46,
+      "execution_count": null,
       "outputs": [
         {
           "output_type": "stream",
@@ -1445,6 +1454,58 @@
           ]
         }
       ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "3tF_UaGkIiHc"
+      }
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Responsible-AI Note\n",
+        "\n",
+        "## 1. Intended use\n",
+        "This decision-tree model helps course instructors identify learners who may need additional academic support. Instructors can provide extra learning materials, mentoring, and guidance.\n",
+        "\n",
+        "## 2. Not intended for\n",
+        "This model must never independently decide whether a learner should fail, lose a certificate, or be removed from a course. Important decisions must always involve human judgment.\n",
+        "\n",
+        "## 3. Data and its limits\n",
+        "The dataset contains 120 fictional learner records, with 84 training records and 36 testing records. It contains North and South groups. The model uses videos watched, quizzes tried, forum posts, and active days, but does not include personal circumstances, internet access, or individual learning difficulties.\n",
+        "\n",
+        "## 4. Results by group\n",
+        "North test accuracy was 75% based on 28 learners. South test accuracy was 87.5% based on 8 learners. The group sizes are different, so the results should be interpreted carefully.\n",
+        "\n",
+        "## 5. Possible harm\n",
+        "Incorrect predictions may unfairly label learners as unlikely to complete the course. Learners who genuinely need support may also be overlooked, affecting their confidence and learning opportunities.\n",
+        "\n",
+        "## 6. Human check\n",
+        "An instructor should review the learner's actual progress and discuss any difficulties before taking action. The instructor must verify whether the prediction is reasonable. The final decision must always be made by a human.# Responsible-AI Note\n",
+        "\n",
+        "## 1. Intended use\n",
+        "This decision-tree model helps course instructors identify learners who may need additional academic support. Instructors can provide extra learning materials, mentoring, and guidance.\n",
+        "\n",
+        "## 2. Not intended for\n",
+        "This model must never independently decide whether a learner should fail, lose a certificate, or be removed from a course. Important decisions must always involve human judgment.\n",
+        "\n",
+        "## 3. Data and its limits\n",
+        "The dataset contains 120 fictional learner records, with 84 training records and 36 testing records. It contains North and South groups. The model uses videos watched, quizzes tried, forum posts, and active days, but does not include personal circumstances, internet access, or individual learning difficulties.\n",
+        "\n",
+        "## 4. Results by group\n",
+        "North test accuracy was 75% based on 28 learners. South test accuracy was 87.5% based on 8 learners. The group sizes are different, so the results should be interpreted carefully.\n",
+        "\n",
+        "## 5. Possible harm\n",
+        "Incorrect predictions may unfairly label learners as unlikely to complete the course. Learners who genuinely need support may also be overlooked, affecting their confidence and learning opportunities.\n",
+        "\n",
+        "## 6. Human check\n",
+        "# An instructor should review the learner's actual progress and discuss any difficulties before taking action. The instructor must verify whether the prediction is reasonable. The final decision must always be made by a human."
+      ],
+      "metadata": {
+        "id": "BBqu1ZcnIkY2"
+      }
     }
   ]
 }
