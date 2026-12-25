@@ -1,0 +1,1450 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPdntWvXTtYOiQQ3zQJjMsT",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/SakthisriR/Basic-python-code/blob/main/MILESTONE_5.ipynb%20correct%20version\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import files\n",
+        "\n",
+        "uploaded = files.upload()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 73
+        },
+        "id": "15r-VcJAacTG",
+        "outputId": "5750257f-06e7-4a1b-ed6c-f6543d46d41a"
+      },
+      "execution_count": 26,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "\n",
+              "     <input type=\"file\" id=\"files-8b78168a-fe6b-447b-8649-82b7e0883833\" name=\"files[]\" multiple disabled\n",
+              "        style=\"border:none\" />\n",
+              "     <output id=\"result-8b78168a-fe6b-447b-8649-82b7e0883833\">\n",
+              "      Upload widget is only available when the cell has been executed in the\n",
+              "      current browser session. Please rerun this cell to enable.\n",
+              "      </output>\n",
+              "      <script>// Copyright 2017 Google LLC\n",
+              "//\n",
+              "// Licensed under the Apache License, Version 2.0 (the \"License\");\n",
+              "// you may not use this file except in compliance with the License.\n",
+              "// You may obtain a copy of the License at\n",
+              "//\n",
+              "//      http://www.apache.org/licenses/LICENSE-2.0\n",
+              "//\n",
+              "// Unless required by applicable law or agreed to in writing, software\n",
+              "// distributed under the License is distributed on an \"AS IS\" BASIS,\n",
+              "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n",
+              "// See the License for the specific language governing permissions and\n",
+              "// limitations under the License.\n",
+              "\n",
+              "/**\n",
+              " * @fileoverview Helpers for google.colab Python module.\n",
+              " */\n",
+              "(function(scope) {\n",
+              "function span(text, styleAttributes = {}) {\n",
+              "  const element = document.createElement('span');\n",
+              "  element.textContent = text;\n",
+              "  for (const key of Object.keys(styleAttributes)) {\n",
+              "    element.style[key] = styleAttributes[key];\n",
+              "  }\n",
+              "  return element;\n",
+              "}\n",
+              "\n",
+              "// Max number of bytes which will be uploaded at a time.\n",
+              "const MAX_PAYLOAD_SIZE = 100 * 1024;\n",
+              "\n",
+              "function _uploadFiles(inputId, outputId) {\n",
+              "  const steps = uploadFilesStep(inputId, outputId);\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  // Cache steps on the outputElement to make it available for the next call\n",
+              "  // to uploadFilesContinue from Python.\n",
+              "  outputElement.steps = steps;\n",
+              "\n",
+              "  return _uploadFilesContinue(outputId);\n",
+              "}\n",
+              "\n",
+              "// This is roughly an async generator (not supported in the browser yet),\n",
+              "// where there are multiple asynchronous steps and the Python side is going\n",
+              "// to poll for completion of each step.\n",
+              "// This uses a Promise to block the python side on completion of each step,\n",
+              "// then passes the result of the previous step as the input to the next step.\n",
+              "function _uploadFilesContinue(outputId) {\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  const steps = outputElement.steps;\n",
+              "\n",
+              "  const next = steps.next(outputElement.lastPromiseValue);\n",
+              "  return Promise.resolve(next.value.promise).then((value) => {\n",
+              "    // Cache the last promise value to make it available to the next\n",
+              "    // step of the generator.\n",
+              "    outputElement.lastPromiseValue = value;\n",
+              "    return next.value.response;\n",
+              "  });\n",
+              "}\n",
+              "\n",
+              "/**\n",
+              " * Generator function which is called between each async step of the upload\n",
+              " * process.\n",
+              " * @param {string} inputId Element ID of the input file picker element.\n",
+              " * @param {string} outputId Element ID of the output display.\n",
+              " * @return {!Iterable<!Object>} Iterable of next steps.\n",
+              " */\n",
+              "function* uploadFilesStep(inputId, outputId) {\n",
+              "  const inputElement = document.getElementById(inputId);\n",
+              "  inputElement.disabled = false;\n",
+              "\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  outputElement.innerHTML = '';\n",
+              "\n",
+              "  const pickedPromise = new Promise((resolve) => {\n",
+              "    inputElement.addEventListener('change', (e) => {\n",
+              "      resolve(e.target.files);\n",
+              "    });\n",
+              "  });\n",
+              "\n",
+              "  const cancel = document.createElement('button');\n",
+              "  inputElement.parentElement.appendChild(cancel);\n",
+              "  cancel.textContent = 'Cancel upload';\n",
+              "  const cancelPromise = new Promise((resolve) => {\n",
+              "    cancel.onclick = () => {\n",
+              "      resolve(null);\n",
+              "    };\n",
+              "  });\n",
+              "\n",
+              "  // Wait for the user to pick the files.\n",
+              "  const files = yield {\n",
+              "    promise: Promise.race([pickedPromise, cancelPromise]),\n",
+              "    response: {\n",
+              "      action: 'starting',\n",
+              "    }\n",
+              "  };\n",
+              "\n",
+              "  cancel.remove();\n",
+              "\n",
+              "  // Disable the input element since further picks are not allowed.\n",
+              "  inputElement.disabled = true;\n",
+              "\n",
+              "  if (!files) {\n",
+              "    return {\n",
+              "      response: {\n",
+              "        action: 'complete',\n",
+              "      }\n",
+              "    };\n",
+              "  }\n",
+              "\n",
+              "  for (const file of files) {\n",
+              "    const li = document.createElement('li');\n",
+              "    li.append(span(file.name, {fontWeight: 'bold'}));\n",
+              "    li.append(span(\n",
+              "        `(${file.type || 'n/a'}) - ${file.size} bytes, ` +\n",
+              "        `last modified: ${\n",
+              "            file.lastModifiedDate ? file.lastModifiedDate.toLocaleDateString() :\n",
+              "                                    'n/a'} - `));\n",
+              "    const percent = span('0% done');\n",
+              "    li.appendChild(percent);\n",
+              "\n",
+              "    outputElement.appendChild(li);\n",
+              "\n",
+              "    const fileDataPromise = new Promise((resolve) => {\n",
+              "      const reader = new FileReader();\n",
+              "      reader.onload = (e) => {\n",
+              "        resolve(e.target.result);\n",
+              "      };\n",
+              "      reader.readAsArrayBuffer(file);\n",
+              "    });\n",
+              "    // Wait for the data to be ready.\n",
+              "    let fileData = yield {\n",
+              "      promise: fileDataPromise,\n",
+              "      response: {\n",
+              "        action: 'continue',\n",
+              "      }\n",
+              "    };\n",
+              "\n",
+              "    // Use a chunked sending to avoid message size limits. See b/62115660.\n",
+              "    let position = 0;\n",
+              "    do {\n",
+              "      const length = Math.min(fileData.byteLength - position, MAX_PAYLOAD_SIZE);\n",
+              "      const chunk = new Uint8Array(fileData, position, length);\n",
+              "      position += length;\n",
+              "\n",
+              "      const base64 = btoa(String.fromCharCode.apply(null, chunk));\n",
+              "      yield {\n",
+              "        response: {\n",
+              "          action: 'append',\n",
+              "          file: file.name,\n",
+              "          data: base64,\n",
+              "        },\n",
+              "      };\n",
+              "\n",
+              "      let percentDone = fileData.byteLength === 0 ?\n",
+              "          100 :\n",
+              "          Math.round((position / fileData.byteLength) * 100);\n",
+              "      percent.textContent = `${percentDone}% done`;\n",
+              "\n",
+              "    } while (position < fileData.byteLength);\n",
+              "  }\n",
+              "\n",
+              "  // All done.\n",
+              "  yield {\n",
+              "    response: {\n",
+              "      action: 'complete',\n",
+              "    }\n",
+              "  };\n",
+              "}\n",
+              "\n",
+              "scope.google = scope.google || {};\n",
+              "scope.google.colab = scope.google.colab || {};\n",
+              "scope.google.colab._files = {\n",
+              "  _uploadFiles,\n",
+              "  _uploadFilesContinue,\n",
+              "};\n",
+              "})(self);\n",
+              "</script> "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Saving task-aim-04-catalogue-20261208 (1).zip to task-aim-04-catalogue-20261208 (1).zip\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "\n",
+        "print(os.listdir('/content'))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "W3x5ZQj1aqrj",
+        "outputId": "4819944d-9b57-43dc-dc0c-3ddc4e715562"
+      },
+      "execution_count": 27,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "['.config', 'task-aim-04-catalogue-20261208 (1) (1).zip', 'milestone5', 'task-aim-04-catalogue-20261208 (1).zip', 'sample_data']\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import files\n",
+        "\n",
+        "uploaded = files.upload()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 73
+        },
+        "id": "B-8kfbsea4q6",
+        "outputId": "93a4059e-f9e2-48f9-e82c-4d73c69a5c2b"
+      },
+      "execution_count": 28,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<IPython.core.display.HTML object>"
+            ],
+            "text/html": [
+              "\n",
+              "     <input type=\"file\" id=\"files-2dd4d298-79c8-42dc-9072-8a08b39700ca\" name=\"files[]\" multiple disabled\n",
+              "        style=\"border:none\" />\n",
+              "     <output id=\"result-2dd4d298-79c8-42dc-9072-8a08b39700ca\">\n",
+              "      Upload widget is only available when the cell has been executed in the\n",
+              "      current browser session. Please rerun this cell to enable.\n",
+              "      </output>\n",
+              "      <script>// Copyright 2017 Google LLC\n",
+              "//\n",
+              "// Licensed under the Apache License, Version 2.0 (the \"License\");\n",
+              "// you may not use this file except in compliance with the License.\n",
+              "// You may obtain a copy of the License at\n",
+              "//\n",
+              "//      http://www.apache.org/licenses/LICENSE-2.0\n",
+              "//\n",
+              "// Unless required by applicable law or agreed to in writing, software\n",
+              "// distributed under the License is distributed on an \"AS IS\" BASIS,\n",
+              "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n",
+              "// See the License for the specific language governing permissions and\n",
+              "// limitations under the License.\n",
+              "\n",
+              "/**\n",
+              " * @fileoverview Helpers for google.colab Python module.\n",
+              " */\n",
+              "(function(scope) {\n",
+              "function span(text, styleAttributes = {}) {\n",
+              "  const element = document.createElement('span');\n",
+              "  element.textContent = text;\n",
+              "  for (const key of Object.keys(styleAttributes)) {\n",
+              "    element.style[key] = styleAttributes[key];\n",
+              "  }\n",
+              "  return element;\n",
+              "}\n",
+              "\n",
+              "// Max number of bytes which will be uploaded at a time.\n",
+              "const MAX_PAYLOAD_SIZE = 100 * 1024;\n",
+              "\n",
+              "function _uploadFiles(inputId, outputId) {\n",
+              "  const steps = uploadFilesStep(inputId, outputId);\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  // Cache steps on the outputElement to make it available for the next call\n",
+              "  // to uploadFilesContinue from Python.\n",
+              "  outputElement.steps = steps;\n",
+              "\n",
+              "  return _uploadFilesContinue(outputId);\n",
+              "}\n",
+              "\n",
+              "// This is roughly an async generator (not supported in the browser yet),\n",
+              "// where there are multiple asynchronous steps and the Python side is going\n",
+              "// to poll for completion of each step.\n",
+              "// This uses a Promise to block the python side on completion of each step,\n",
+              "// then passes the result of the previous step as the input to the next step.\n",
+              "function _uploadFilesContinue(outputId) {\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  const steps = outputElement.steps;\n",
+              "\n",
+              "  const next = steps.next(outputElement.lastPromiseValue);\n",
+              "  return Promise.resolve(next.value.promise).then((value) => {\n",
+              "    // Cache the last promise value to make it available to the next\n",
+              "    // step of the generator.\n",
+              "    outputElement.lastPromiseValue = value;\n",
+              "    return next.value.response;\n",
+              "  });\n",
+              "}\n",
+              "\n",
+              "/**\n",
+              " * Generator function which is called between each async step of the upload\n",
+              " * process.\n",
+              " * @param {string} inputId Element ID of the input file picker element.\n",
+              " * @param {string} outputId Element ID of the output display.\n",
+              " * @return {!Iterable<!Object>} Iterable of next steps.\n",
+              " */\n",
+              "function* uploadFilesStep(inputId, outputId) {\n",
+              "  const inputElement = document.getElementById(inputId);\n",
+              "  inputElement.disabled = false;\n",
+              "\n",
+              "  const outputElement = document.getElementById(outputId);\n",
+              "  outputElement.innerHTML = '';\n",
+              "\n",
+              "  const pickedPromise = new Promise((resolve) => {\n",
+              "    inputElement.addEventListener('change', (e) => {\n",
+              "      resolve(e.target.files);\n",
+              "    });\n",
+              "  });\n",
+              "\n",
+              "  const cancel = document.createElement('button');\n",
+              "  inputElement.parentElement.appendChild(cancel);\n",
+              "  cancel.textContent = 'Cancel upload';\n",
+              "  const cancelPromise = new Promise((resolve) => {\n",
+              "    cancel.onclick = () => {\n",
+              "      resolve(null);\n",
+              "    };\n",
+              "  });\n",
+              "\n",
+              "  // Wait for the user to pick the files.\n",
+              "  const files = yield {\n",
+              "    promise: Promise.race([pickedPromise, cancelPromise]),\n",
+              "    response: {\n",
+              "      action: 'starting',\n",
+              "    }\n",
+              "  };\n",
+              "\n",
+              "  cancel.remove();\n",
+              "\n",
+              "  // Disable the input element since further picks are not allowed.\n",
+              "  inputElement.disabled = true;\n",
+              "\n",
+              "  if (!files) {\n",
+              "    return {\n",
+              "      response: {\n",
+              "        action: 'complete',\n",
+              "      }\n",
+              "    };\n",
+              "  }\n",
+              "\n",
+              "  for (const file of files) {\n",
+              "    const li = document.createElement('li');\n",
+              "    li.append(span(file.name, {fontWeight: 'bold'}));\n",
+              "    li.append(span(\n",
+              "        `(${file.type || 'n/a'}) - ${file.size} bytes, ` +\n",
+              "        `last modified: ${\n",
+              "            file.lastModifiedDate ? file.lastModifiedDate.toLocaleDateString() :\n",
+              "                                    'n/a'} - `));\n",
+              "    const percent = span('0% done');\n",
+              "    li.appendChild(percent);\n",
+              "\n",
+              "    outputElement.appendChild(li);\n",
+              "\n",
+              "    const fileDataPromise = new Promise((resolve) => {\n",
+              "      const reader = new FileReader();\n",
+              "      reader.onload = (e) => {\n",
+              "        resolve(e.target.result);\n",
+              "      };\n",
+              "      reader.readAsArrayBuffer(file);\n",
+              "    });\n",
+              "    // Wait for the data to be ready.\n",
+              "    let fileData = yield {\n",
+              "      promise: fileDataPromise,\n",
+              "      response: {\n",
+              "        action: 'continue',\n",
+              "      }\n",
+              "    };\n",
+              "\n",
+              "    // Use a chunked sending to avoid message size limits. See b/62115660.\n",
+              "    let position = 0;\n",
+              "    do {\n",
+              "      const length = Math.min(fileData.byteLength - position, MAX_PAYLOAD_SIZE);\n",
+              "      const chunk = new Uint8Array(fileData, position, length);\n",
+              "      position += length;\n",
+              "\n",
+              "      const base64 = btoa(String.fromCharCode.apply(null, chunk));\n",
+              "      yield {\n",
+              "        response: {\n",
+              "          action: 'append',\n",
+              "          file: file.name,\n",
+              "          data: base64,\n",
+              "        },\n",
+              "      };\n",
+              "\n",
+              "      let percentDone = fileData.byteLength === 0 ?\n",
+              "          100 :\n",
+              "          Math.round((position / fileData.byteLength) * 100);\n",
+              "      percent.textContent = `${percentDone}% done`;\n",
+              "\n",
+              "    } while (position < fileData.byteLength);\n",
+              "  }\n",
+              "\n",
+              "  // All done.\n",
+              "  yield {\n",
+              "    response: {\n",
+              "      action: 'complete',\n",
+              "    }\n",
+              "  };\n",
+              "}\n",
+              "\n",
+              "scope.google = scope.google || {};\n",
+              "scope.google.colab = scope.google.colab || {};\n",
+              "scope.google.colab._files = {\n",
+              "  _uploadFiles,\n",
+              "  _uploadFilesContinue,\n",
+              "};\n",
+              "})(self);\n",
+              "</script> "
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Saving task-aim-04-catalogue-20261208 (1).zip to task-aim-04-catalogue-20261208 (1) (1).zip\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import zipfile\n",
+        "import os\n",
+        "\n",
+        "zip_path = \"/content/task-aim-04-catalogue-20261208 (1) (1).zip\"\n",
+        "\n",
+        "with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n",
+        "    zip_ref.extractall('/content/milestone5')\n",
+        "\n",
+        "print(\"ZIP extracted successfully!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "o_oVD5V_bJGG",
+        "outputId": "77364696-2605-4def-a702-c5ed2aa42407"
+      },
+      "execution_count": 29,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "ZIP extracted successfully!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "\n",
+        "for root, dirs, files in os.walk('/content/milestone5'):\n",
+        "    for file in files:\n",
+        "        print(os.path.join(root, file))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "uV-emYurbJJg",
+        "outputId": "a6eed60a-b1c6-4244-a827-abf3c8c59223"
+      },
+      "execution_count": 30,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "/content/milestone5/ai-note-template.md\n",
+            "/content/milestone5/task-aim-04-catalogue-20261208 (1) (1).zip\n",
+            "/content/milestone5/PASS-CHECKLIST.md\n",
+            "/content/milestone5/START-HERE.md\n",
+            "/content/milestone5/data-notes.md\n",
+            "/content/milestone5/guide.md\n",
+            "/content/milestone5/learners.csv\n",
+            "/content/milestone5/overfitting-check.ipynb\n",
+            "/content/milestone5/task-aim-04-catalogue-20261208 (1).zip\n",
+            "/content/milestone5/LICENSE.txt\n",
+            "/content/milestone5/EXAMPLE-OUTPUT.md\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv('/content/milestone5/learners.csv')\n",
+        "\n",
+        "print(df.head())\n",
+        "print(\"\\nColumn names:\")\n",
+        "print(df.columns.tolist())\n",
+        "\n",
+        "print(\"\\nDataset shape:\")\n",
+        "print(df.shape)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "fggVIT8wbShp",
+        "outputId": "ce97c471-a108-445c-90c5-c5cfca730466"
+      },
+      "execution_count": 31,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "  LearnerID  VideosWatched  QuizzesTried  ForumPosts  DaysActive  Group  \\\n",
+            "0      L001              6             3          12          15  North   \n",
+            "1      L002              6             9           2          23  North   \n",
+            "2      L003             10            10           7          21  North   \n",
+            "3      L004             20             1           7          12  South   \n",
+            "4      L005              9             2          11          23  North   \n",
+            "\n",
+            "  Completed  \n",
+            "0        no  \n",
+            "1       yes  \n",
+            "2       yes  \n",
+            "3       yes  \n",
+            "4        no  \n",
+            "\n",
+            "Column names:\n",
+            "['LearnerID', 'VideosWatched', 'QuizzesTried', 'ForumPosts', 'DaysActive', 'Group', 'Completed']\n",
+            "\n",
+            "Dataset shape:\n",
+            "(120, 7)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "with open('/content/milestone5/START-HERE.md', 'r') as file:\n",
+        "    print(file.read())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "tpQj93e9bSlE",
+        "outputId": "46ca93d3-0abf-44ca-e280-73a5f1e5d003"
+      },
+      "execution_count": 32,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "# Milestone 5: Check overfitting and write an AI note\n",
+            "\n",
+            "Revision: catalogue-20261208\n",
+            "Find where a decision tree starts to overfit fictional course-completion data and write a responsible-AI note on how its predictions should be used.\n",
+            "\n",
+            "Preparation: Google Colab (free Google account) or local Python 3 with pandas, scikit-learn and matplotlib. No paid plan or API key; earlier tasks help but are optional.\n",
+            "Hands-on estimate: 2–4 hours; installation/download/render time may be extra.\n",
+            "\n",
+            "Start with these files:\n",
+            "- learners.csv\n",
+            "- overfitting-check.ipynb\n",
+            "- ai-note-template.md\n",
+            "- data-notes.md\n",
+            "\n",
+            "Read guide.md and PASS-CHECKLIST.md. Complete TODOs and record your own observations; downloading a pack is not task completion. Use only fictional/local authorised practice data. View-only source folders and screenshots are accepted where the stated task permits them; public social accounts are not compulsory.\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "files = [\n",
+        "    \"guide.md\",\n",
+        "    \"data-notes.md\",\n",
+        "    \"PASS-CHECKLIST.md\",\n",
+        "    \"ai-note-template.md\",\n",
+        "    \"EXAMPLE-OUTPUT.md\"\n",
+        "]\n",
+        "\n",
+        "for filename in files:\n",
+        "    print(\"\\n\" + \"=\" * 50)\n",
+        "    print(filename)\n",
+        "    print(\"=\" * 50)\n",
+        "\n",
+        "    with open('/content/milestone5/' + filename, 'r') as f:\n",
+        "        print(f.read())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "OJDIHEwnbelu",
+        "outputId": "41323516-ff76-45e6-c460-a61c36d1333e"
+      },
+      "execution_count": 33,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "==================================================\n",
+            "guide.md\n",
+            "==================================================\n",
+            "Download the self-contained starter pack by opening https://api.edbytes.in/api/v1/public/curriculum/TASK-AIM-04/starter.zip in your browser. Extract it and read START-HERE.md. All practice records and examples in the pack are synthetic.\n",
+            "\n",
+            "Preparation: Google Colab (free Google account) or local Python 3 with pandas, scikit-learn and matplotlib. No paid plan or API key; earlier tasks help but are optional. Estimated hands-on time: 2–4 hours. Downloads, installations and final rendering may need additional time; take breaks and ask support if setup fails.\n",
+            "\n",
+            "Open the named starting files described in START-HERE.md. Keep an untouched copy and save your own work in a separate folder. EXAMPLE-OUTPUT.md explains the target result without replacing your own work.\n",
+            "\n",
+            "Required check 1: Using the notebook's split, train DecisionTreeClassifier(max_depth=d, random_state=0) for d = 1 to 8 and table training and test accuracy.\n",
+            "\n",
+            "Required check 2: Plot both accuracy lines against depth and name the depth where test accuracy stops improving while training accuracy keeps rising.\n",
+            "\n",
+            "Required check 3: Choose one depth, then report its test confusion matrix and its test accuracy separately for Group North and Group South.\n",
+            "\n",
+            "Required check 4: Write a responsible-AI note covering intended use, one possible harm, one data limitation and the human check you would keep.\n",
+            "\n",
+            "Use PASS-CHECKLIST.md to verify only the required checks. Optional stretch: Compare your chosen depth with GridSearchCV over max_depth using 5 folds and explain any difference. Skipping stretch work does not reduce completion eligibility.\n",
+            "\n",
+            "Test one ordinary case and one relevant boundary or failure case using dummy data. Explain what you changed and one thing you learned; do not upload real passwords, tokens, contact lists or patient/financial records.\n",
+            "\n",
+            "Submit One view-only Google Colab link to your notebook with the depth table, chart and AI note, or a view-only Google Drive or Google Docs link to the same work. Put any companion link in the note. Confirm view-only access in a private browser window; public social posting and a public GitHub account are not compulsory. Video evidence must be a Google Drive view-only link; YouTube links are not accepted for this task. Pending or approved evidence stays locked until a mentor requests a revision.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "data-notes.md\n",
+            "==================================================\n",
+            "# learners.csv: fictional practice data\n",
+            "\n",
+            "120 invented learners on a practice course run by Sample Academy A. No real learners or institutions are described.\n",
+            "\n",
+            "| Column | Meaning |\n",
+            "|---|---|\n",
+            "| LearnerID | Practice label L001 to L120 |\n",
+            "| VideosWatched | Lesson videos opened (0 to 20) |\n",
+            "| QuizzesTried | Practice quizzes attempted (0 to 10) |\n",
+            "| ForumPosts | Posts in the course forum |\n",
+            "| DaysActive | Days with any activity in the first month |\n",
+            "| Group | North or South: two made-up study centres; South has fewer records |\n",
+            "| Completed | yes or no |\n",
+            "\n",
+            "Group is kept out of the model features. Use it only to compare accuracy between the two groups.\n",
+            "\n",
+            "Local option without Colab: install Python 3, run `python -m pip install pandas scipy scikit-learn matplotlib notebook`, then start `jupyter notebook` in this folder.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "PASS-CHECKLIST.md\n",
+            "==================================================\n",
+            "# Required checks\n",
+            "- [ ] Using the notebook's split, train DecisionTreeClassifier(max_depth=d, random_state=0) for d = 1 to 8 and table training and test accuracy.\n",
+            "- [ ] Plot both accuracy lines against depth and name the depth where test accuracy stops improving while training accuracy keeps rising.\n",
+            "- [ ] Choose one depth, then report its test confusion matrix and its test accuracy separately for Group North and Group South.\n",
+            "- [ ] Write a responsible-AI note covering intended use, one possible harm, one data limitation and the human check you would keep.\n",
+            "\n",
+            "Optional, not required for approval: Compare your chosen depth with GridSearchCV over max_depth using 5 folds and explain any difference.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "ai-note-template.md\n",
+            "==================================================\n",
+            "# Responsible-AI note (template)\n",
+            "\n",
+            "Replace each prompt with two or three sentences of your own. The data is fictional, but write the note as if the model might really be used.\n",
+            "\n",
+            "## Intended use\n",
+            "Who would see the prediction, and what helpful action would follow?\n",
+            "\n",
+            "## Not intended for\n",
+            "One decision this model must never make on its own.\n",
+            "\n",
+            "## Data and its limits\n",
+            "How many rows, how many in each group, and what the columns leave out.\n",
+            "\n",
+            "## Results by group\n",
+            "Test accuracy for North and for South, with the number of test rows behind each figure.\n",
+            "\n",
+            "## Possible harm\n",
+            "Who could be treated unfairly if the model is wrong, and how?\n",
+            "\n",
+            "## Human check\n",
+            "What a person reviews before anything happens to a learner.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "EXAMPLE-OUTPUT.md\n",
+            "==================================================\n",
+            "# Target shape, not a substitute for your work\n",
+            "One view-only Google Colab link to your notebook with the depth table, chart and AI note, or a view-only Google Drive or Google Docs link to the same work.\n",
+            "\n",
+            "Show each required check and explain one decision in your own words.\n",
+            "\n",
+            "\n",
+            "\n",
+            "\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv('/content/milestone5/learners.csv')\n",
+        "\n",
+        "print(\"First 5 rows:\")\n",
+        "print(df.head())\n",
+        "\n",
+        "print(\"\\nColumn names:\")\n",
+        "print(df.columns.tolist())\n",
+        "\n",
+        "print(\"\\nDataset information:\")\n",
+        "df.info()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RKOjKXLmberU",
+        "outputId": "b9711f63-9cfd-4d43-a8ed-d10eaafa6ac1"
+      },
+      "execution_count": 34,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "First 5 rows:\n",
+            "  LearnerID  VideosWatched  QuizzesTried  ForumPosts  DaysActive  Group  \\\n",
+            "0      L001              6             3          12          15  North   \n",
+            "1      L002              6             9           2          23  North   \n",
+            "2      L003             10            10           7          21  North   \n",
+            "3      L004             20             1           7          12  South   \n",
+            "4      L005              9             2          11          23  North   \n",
+            "\n",
+            "  Completed  \n",
+            "0        no  \n",
+            "1       yes  \n",
+            "2       yes  \n",
+            "3       yes  \n",
+            "4        no  \n",
+            "\n",
+            "Column names:\n",
+            "['LearnerID', 'VideosWatched', 'QuizzesTried', 'ForumPosts', 'DaysActive', 'Group', 'Completed']\n",
+            "\n",
+            "Dataset information:\n",
+            "<class 'pandas.core.frame.DataFrame'>\n",
+            "RangeIndex: 120 entries, 0 to 119\n",
+            "Data columns (total 7 columns):\n",
+            " #   Column         Non-Null Count  Dtype \n",
+            "---  ------         --------------  ----- \n",
+            " 0   LearnerID      120 non-null    object\n",
+            " 1   VideosWatched  120 non-null    int64 \n",
+            " 2   QuizzesTried   120 non-null    int64 \n",
+            " 3   ForumPosts     120 non-null    int64 \n",
+            " 4   DaysActive     120 non-null    int64 \n",
+            " 5   Group          120 non-null    object\n",
+            " 6   Completed      120 non-null    object\n",
+            "dtypes: int64(4), object(3)\n",
+            "memory usage: 6.7+ KB\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for filename in [\"guide.md\", \"data-notes.md\", \"PASS-CHECKLIST.md\"]:\n",
+        "    print(\"\\n\" + \"=\" * 50)\n",
+        "    print(filename)\n",
+        "    print(\"=\" * 50)\n",
+        "\n",
+        "    with open('/content/milestone5/' + filename, 'r') as f:\n",
+        "        print(f.read())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "PAK6eKOub0mU",
+        "outputId": "3784dc20-039a-4c84-eb0c-c38954296d6c"
+      },
+      "execution_count": 35,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "==================================================\n",
+            "guide.md\n",
+            "==================================================\n",
+            "Download the self-contained starter pack by opening https://api.edbytes.in/api/v1/public/curriculum/TASK-AIM-04/starter.zip in your browser. Extract it and read START-HERE.md. All practice records and examples in the pack are synthetic.\n",
+            "\n",
+            "Preparation: Google Colab (free Google account) or local Python 3 with pandas, scikit-learn and matplotlib. No paid plan or API key; earlier tasks help but are optional. Estimated hands-on time: 2–4 hours. Downloads, installations and final rendering may need additional time; take breaks and ask support if setup fails.\n",
+            "\n",
+            "Open the named starting files described in START-HERE.md. Keep an untouched copy and save your own work in a separate folder. EXAMPLE-OUTPUT.md explains the target result without replacing your own work.\n",
+            "\n",
+            "Required check 1: Using the notebook's split, train DecisionTreeClassifier(max_depth=d, random_state=0) for d = 1 to 8 and table training and test accuracy.\n",
+            "\n",
+            "Required check 2: Plot both accuracy lines against depth and name the depth where test accuracy stops improving while training accuracy keeps rising.\n",
+            "\n",
+            "Required check 3: Choose one depth, then report its test confusion matrix and its test accuracy separately for Group North and Group South.\n",
+            "\n",
+            "Required check 4: Write a responsible-AI note covering intended use, one possible harm, one data limitation and the human check you would keep.\n",
+            "\n",
+            "Use PASS-CHECKLIST.md to verify only the required checks. Optional stretch: Compare your chosen depth with GridSearchCV over max_depth using 5 folds and explain any difference. Skipping stretch work does not reduce completion eligibility.\n",
+            "\n",
+            "Test one ordinary case and one relevant boundary or failure case using dummy data. Explain what you changed and one thing you learned; do not upload real passwords, tokens, contact lists or patient/financial records.\n",
+            "\n",
+            "Submit One view-only Google Colab link to your notebook with the depth table, chart and AI note, or a view-only Google Drive or Google Docs link to the same work. Put any companion link in the note. Confirm view-only access in a private browser window; public social posting and a public GitHub account are not compulsory. Video evidence must be a Google Drive view-only link; YouTube links are not accepted for this task. Pending or approved evidence stays locked until a mentor requests a revision.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "data-notes.md\n",
+            "==================================================\n",
+            "# learners.csv: fictional practice data\n",
+            "\n",
+            "120 invented learners on a practice course run by Sample Academy A. No real learners or institutions are described.\n",
+            "\n",
+            "| Column | Meaning |\n",
+            "|---|---|\n",
+            "| LearnerID | Practice label L001 to L120 |\n",
+            "| VideosWatched | Lesson videos opened (0 to 20) |\n",
+            "| QuizzesTried | Practice quizzes attempted (0 to 10) |\n",
+            "| ForumPosts | Posts in the course forum |\n",
+            "| DaysActive | Days with any activity in the first month |\n",
+            "| Group | North or South: two made-up study centres; South has fewer records |\n",
+            "| Completed | yes or no |\n",
+            "\n",
+            "Group is kept out of the model features. Use it only to compare accuracy between the two groups.\n",
+            "\n",
+            "Local option without Colab: install Python 3, run `python -m pip install pandas scipy scikit-learn matplotlib notebook`, then start `jupyter notebook` in this folder.\n",
+            "\n",
+            "\n",
+            "==================================================\n",
+            "PASS-CHECKLIST.md\n",
+            "==================================================\n",
+            "# Required checks\n",
+            "- [ ] Using the notebook's split, train DecisionTreeClassifier(max_depth=d, random_state=0) for d = 1 to 8 and table training and test accuracy.\n",
+            "- [ ] Plot both accuracy lines against depth and name the depth where test accuracy stops improving while training accuracy keeps rising.\n",
+            "- [ ] Choose one depth, then report its test confusion matrix and its test accuracy separately for Group North and Group South.\n",
+            "- [ ] Write a responsible-AI note covering intended use, one possible harm, one data limitation and the human check you would keep.\n",
+            "\n",
+            "Optional, not required for approval: Compare your chosen depth with GridSearchCV over max_depth using 5 folds and explain any difference.\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import nbformat\n",
+        "\n",
+        "notebook = nbformat.read(\n",
+        "    '/content/milestone5/overfitting-check.ipynb',\n",
+        "    as_version=4\n",
+        ")\n",
+        "\n",
+        "for i, cell in enumerate(notebook.cells):\n",
+        "    if cell.cell_type == \"markdown\" or \"TODO\" in cell.source:\n",
+        "        print(f\"\\n--- Cell {i} ({cell.cell_type}) ---\")\n",
+        "        print(cell.source)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "XF2kMZKGb0py",
+        "outputId": "4c417eba-a669-4305-90d1-8d4346ac0778"
+      },
+      "execution_count": 36,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "--- Cell 0 (markdown) ---\n",
+            "# When does a decision tree start to overfit?\n",
+            "Fictional learners from Sample Academy A. Upload `learners.csv` in the Colab Files panel, then run the cells in order. TODO cells run as supplied and print the next step.\n",
+            "\n",
+            "--- Cell 3 (code) ---\n",
+            "# Required check 1: one tree per depth from 1 to 8.\n",
+            "# Hint: tree = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_train, y_train)\n",
+            "# Hint: tree.score(X_train, y_train) and tree.score(X_test, y_test); collect the results in a list, then pd.DataFrame(...).\n",
+            "print('TODO: build the depth table.')\n",
+            "\n",
+            "--- Cell 4 (code) ---\n",
+            "# Required check 2: two lines on one chart, depth on the x axis.\n",
+            "print('TODO: plot training and test accuracy against depth.')\n",
+            "\n",
+            "--- Cell 5 (code) ---\n",
+            "# Required check 3: your chosen depth, its confusion matrix and accuracy for each group.\n",
+            "# Hint: confusion_matrix(y_test, predictions, labels=['no', 'yes'])\n",
+            "# Hint: mask = groups_test == 'North'; accuracy_score(y_test[mask], predictions[mask.to_numpy()])\n",
+            "print('TODO: report the matrix and the North and South accuracies.')\n",
+            "\n",
+            "--- Cell 6 (markdown) ---\n",
+            "## Responsible-AI note\n",
+            "Follow `ai-note-template.md` and write the note here in your own words. Before sharing, restart the runtime and run every cell from the top so the outputs match your code. Set sharing to \"Anyone with the link can view\".\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for i in [1, 2]:\n",
+        "    print(f\"\\n========== CELL {i} ==========\")\n",
+        "    print(notebook.cells[i].source)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "5rxsNLxBbStk",
+        "outputId": "b9dcab37-743d-451e-e001-2eb506a64352"
+      },
+      "execution_count": 37,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "========== CELL 1 ==========\n",
+            "from pathlib import Path\n",
+            "import pandas as pd\n",
+            "import matplotlib.pyplot as plt\n",
+            "from sklearn.model_selection import train_test_split\n",
+            "from sklearn.tree import DecisionTreeClassifier\n",
+            "from sklearn.metrics import accuracy_score, confusion_matrix\n",
+            "if not Path('learners.csv').exists():\n",
+            "    print('learners.csv was not found. In Colab use the Files panel > Upload; locally keep it beside this notebook.')\n",
+            "df = pd.read_csv('learners.csv')\n",
+            "print('Rows loaded:', len(df))\n",
+            "print(df.head())\n",
+            "\n",
+            "========== CELL 2 ==========\n",
+            "# Supplied split: keep it unchanged so results can be compared. Group is NOT a model feature.\n",
+            "features = ['VideosWatched', 'QuizzesTried', 'ForumPosts', 'DaysActive']\n",
+            "X = df[features]\n",
+            "y = df['Completed']\n",
+            "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=4, stratify=y)\n",
+            "groups_test = df.loc[X_test.index, 'Group']\n",
+            "print('Training rows:', len(X_train), '| Test rows:', len(X_test))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "with open('/content/milestone5/ai-note-template.md', 'r') as f:\n",
+        "    print(f.read())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Ze4Z4xEccAz7",
+        "outputId": "1a0da70a-1ea4-4da6-c995-30ac44307f39"
+      },
+      "execution_count": 38,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "# Responsible-AI note (template)\n",
+            "\n",
+            "Replace each prompt with two or three sentences of your own. The data is fictional, but write the note as if the model might really be used.\n",
+            "\n",
+            "## Intended use\n",
+            "Who would see the prediction, and what helpful action would follow?\n",
+            "\n",
+            "## Not intended for\n",
+            "One decision this model must never make on its own.\n",
+            "\n",
+            "## Data and its limits\n",
+            "How many rows, how many in each group, and what the columns leave out.\n",
+            "\n",
+            "## Results by group\n",
+            "Test accuracy for North and for South, with the number of test rows behind each figure.\n",
+            "\n",
+            "## Possible harm\n",
+            "Who could be treated unfairly if the model is wrong, and how?\n",
+            "\n",
+            "## Human check\n",
+            "What a person reviews before anything happens to a learner.\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for i in [1, 2]:\n",
+        "    print(f\"\\n========== CELL {i} ==========\")\n",
+        "    print(notebook.cells[i].source)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "X6xPxnrEcA2Y",
+        "outputId": "feea79e9-4189-4f72-a36c-b7a86526e7ec"
+      },
+      "execution_count": 39,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "\n",
+            "========== CELL 1 ==========\n",
+            "from pathlib import Path\n",
+            "import pandas as pd\n",
+            "import matplotlib.pyplot as plt\n",
+            "from sklearn.model_selection import train_test_split\n",
+            "from sklearn.tree import DecisionTreeClassifier\n",
+            "from sklearn.metrics import accuracy_score, confusion_matrix\n",
+            "if not Path('learners.csv').exists():\n",
+            "    print('learners.csv was not found. In Colab use the Files panel > Upload; locally keep it beside this notebook.')\n",
+            "df = pd.read_csv('learners.csv')\n",
+            "print('Rows loaded:', len(df))\n",
+            "print(df.head())\n",
+            "\n",
+            "========== CELL 2 ==========\n",
+            "# Supplied split: keep it unchanged so results can be compared. Group is NOT a model feature.\n",
+            "features = ['VideosWatched', 'QuizzesTried', 'ForumPosts', 'DaysActive']\n",
+            "X = df[features]\n",
+            "y = df['Completed']\n",
+            "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=4, stratify=y)\n",
+            "groups_test = df.loc[X_test.index, 'Group']\n",
+            "print('Training rows:', len(X_train), '| Test rows:', len(X_test))\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "os.chdir('/content/milestone5')"
+      ],
+      "metadata": {
+        "id": "h_t2dUuOcTsv"
+      },
+      "execution_count": 40,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import os\n",
+        "os.chdir('/content/milestone5')\n",
+        "\n",
+        "import pandas as pd\n",
+        "import matplotlib.pyplot as plt\n",
+        "\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.tree import DecisionTreeClassifier\n",
+        "from sklearn.metrics import accuracy_score, confusion_matrix\n",
+        "\n",
+        "df = pd.read_csv('learners.csv')\n",
+        "\n",
+        "print(\"Rows loaded:\", len(df))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "DXkyhjrScTyS",
+        "outputId": "6d79cff7-b207-40d2-8341-ab2874c9b86c"
+      },
+      "execution_count": 41,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Rows loaded: 120\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "features = [\n",
+        "    'VideosWatched',\n",
+        "    'QuizzesTried',\n",
+        "    'ForumPosts',\n",
+        "    'DaysActive'\n",
+        "]\n",
+        "\n",
+        "X = df[features]\n",
+        "y = df['Completed']\n",
+        "\n",
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X, y,\n",
+        "    test_size=0.3,\n",
+        "    random_state=4,\n",
+        "    stratify=y\n",
+        ")\n",
+        "\n",
+        "groups_test = df.loc[X_test.index, 'Group']\n",
+        "\n",
+        "print(\"Training rows:\", len(X_train))\n",
+        "print(\"Testing rows:\", len(X_test))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "K13-QNnzcT6_",
+        "outputId": "d1d3d512-4d22-4a6c-ff7f-8e133f61119d"
+      },
+      "execution_count": 42,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Training rows: 84\n",
+            "Testing rows: 36\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "results = []\n",
+        "\n",
+        "for d in range(1, 9):\n",
+        "    tree = DecisionTreeClassifier(\n",
+        "        max_depth=d,\n",
+        "        random_state=0\n",
+        "    )\n",
+        "\n",
+        "    tree.fit(X_train, y_train)\n",
+        "\n",
+        "    train_accuracy = tree.score(X_train, y_train)\n",
+        "    test_accuracy = tree.score(X_test, y_test)\n",
+        "\n",
+        "    results.append({\n",
+        "        'Depth': d,\n",
+        "        'Training Accuracy': train_accuracy,\n",
+        "        'Test Accuracy': test_accuracy\n",
+        "    })\n",
+        "\n",
+        "depth_table = pd.DataFrame(results)\n",
+        "\n",
+        "print(depth_table.round(3))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "dbRm8dWgcic8",
+        "outputId": "a13868f4-b8fa-4712-ed1d-8fcb6e105697"
+      },
+      "execution_count": 43,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "   Depth  Training Accuracy  Test Accuracy\n",
+            "0      1              0.810          0.722\n",
+            "1      2              0.810          0.722\n",
+            "2      3              0.893          0.778\n",
+            "3      4              0.929          0.694\n",
+            "4      5              0.964          0.583\n",
+            "5      6              0.976          0.583\n",
+            "6      7              1.000          0.611\n",
+            "7      8              1.000          0.611\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "plt.figure(figsize=(8, 5))\n",
+        "\n",
+        "plt.plot(\n",
+        "    depth_table['Depth'],\n",
+        "    depth_table['Training Accuracy'],\n",
+        "    marker='o',\n",
+        "    label='Training Accuracy'\n",
+        ")\n",
+        "\n",
+        "plt.plot(\n",
+        "    depth_table['Depth'],\n",
+        "    depth_table['Test Accuracy'],\n",
+        "    marker='o',\n",
+        "    label='Test Accuracy'\n",
+        ")\n",
+        "\n",
+        "plt.xlabel('Tree Depth')\n",
+        "plt.ylabel('Accuracy')\n",
+        "plt.title('Decision Tree: Training vs Test Accuracy')\n",
+        "plt.xticks(range(1, 9))\n",
+        "plt.ylim(0, 1.05)\n",
+        "plt.grid(True)\n",
+        "plt.legend()\n",
+        "plt.show()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 487
+        },
+        "id": "ktatJoxlcifk",
+        "outputId": "a890be30-8ec2-49f0-821f-68b57be6fed8"
+      },
+      "execution_count": 44,
+      "outputs": [
+        {
+          "output_type": "display_data",
+          "data": {
+            "text/plain": [
+              "<Figure size 800x500 with 1 Axes>"
+            ],
+            "image/png": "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+DBt2rShWrVqTJ48mfLly+Pm5sbKlSv54IMPchXm8tPWhfl9StOlSxe8vLxYvHgxzZo1Y/HixTg5OdGzZ0/rPp6enmzYsIFffvmFFStWsGrVKhYtWsR9993H6tWr8zStXJq8/Cy1atWKw4cP891337F69Wo+//xzPvjgA6ZPn86TTz55E68a63uxV69emT7+66+/cu+9997UsbOSVS9tampqptsze0/+9ttvdO3alVatWvG///2PsmXL4urqyuzZs7O8eC07NWrUoEGDBsybN4/+/fszb9483NzcsmwXkcKiMCtSSNIuJkn7ZZt25berqytt27bN9rmVK1dmz549N3XeypUr89JLL/HSSy9x8OBB6taty/vvv59hVoU0YWFh/PXXX5jNZpsguX//fuvj9lS5cmV+/vlnmjdvnu10V5UrVwYgKCgox/YtCt9//z2JiYksX77cppc0/XAHe0r7vt44O0JW2zLj7e1N586dWbJkCZMnT2bRokW0bNmSkJAQm/2cnJxo06YNbdq0YfLkybzzzju88cYb/PLLLzf1vcrLzxJAyZIlGThwIAMHDiQuLo5WrVoxduxYa5jNy8f5V65c4bvvvqN379706NEjw+PDhg1j/vz53Hvvvdb35J49e7KsM+215PTzXqJECS5fvpxh+42fnGTn66+/xsPDg59++slmXuLZs2fb7Fe5cmXMZjP79u2jbt262R6zf//+DB8+nIiICBYsWECnTp1shreIFAUNMxApBOvWrWP8+PGEh4dbp5cKCgrinnvu4dNPP810Sqhz585Zv3744Yf5888/M0zaD1n3rMXHx5OQkGCzrXLlyvj6+pKYmJhlrQ888ACRkZEsWrTIui0lJYWPP/4YHx8fWrdunf2LLWS9evUiNTWV8ePHZ3gsJSXF+gu+Q4cO+Pn58c4772Q6XVD69i3IqbmyktbjmP77FR0dnSE42EtISAg1a9bkiy++sFnQ4tdff+Xvv//O9XF69+7NmTNn+Pzzz/nzzz9thhiAZXzrjdICUnbvy+zk5WfpwoULNo/5+PhQpUoVm3OnzWWcWVi80bfffsuVK1cYMmQIPXr0yHDr3LkzX3/9NYmJidSvX5/w8HCmTJmS4dhp74vAwEBatWrFrFmzOHHiRKb7gOVnOTo62maIRERERKb/R2TF2dkZk8lk05t77Ngxli1bZrNft27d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yZIZ2RsyZAgnT57MsP306dMMGTKkQIoSEREHl7Z6UJbXuJvAL7RYrB5ULKn9RHItz2F23759mc4lW69ePfbt21cgRYmIiINzcrZMHwVkDGTX7necqIu/sqL2E8m1PIdZd3f3DHPDAkRERODiopVfRETkmhpdLdNH+ZW13e4Xomm5ckPtJ5IreU6f7du3Z+TIkXz33Xf4+1uujrx8+TKvv/467drpqlQREUmnRleo1omUIxvY/dtP1G3ZAZdKrdSjmFtqP5Ec5TnM/ve//6VVq1aEhYVRr149AHbv3k2ZMmX48ssvC7xAERFxcE7OGGEtOL03hjphWkY0z9R+ItnKc5gNDQ3lr7/+Yv78+fz55594enoycOBA+vbtq+XhRERERKRI3dQgV29vb5566qmCrkVEREREJE9u+oqtffv2ceLECZKSkmy2d+2qAekiIiIiUjRuagWw7t278/fff2MymTAMyxrRpmsrj6SmphZshSIiIiIiWcjz1FzPP/884eHhnD17Fi8vL/bu3cuGDRto2LBhpsvPioiIiIgUljz3zG7ZsoV169ZRunRpnJyccHJyokWLFkyYMIFhw4axa9euwqhTRERERCSDPPfMpqam4uvrC0Dp0qU5c+YMAGFhYRw4cKBgqxMRERERyUaee2Zr1qzJn3/+SXh4OE2aNGHSpEm4ubnx2WefUalSpcKoUUREREQkU3kOs2+++SZXrlwB4K233qJz5860bNmSUqVKsWjRogIvUEREREQkK3kOsx06dLB+XaVKFfbv38/FixcpUaKEdUYDEREREZGikKcxs8nJybi4uLBnzx6b7SVLllSQFREREZEil6cw6+rqSoUKFTSXrIiIiIgUC3mezeCNN97g9ddf5+LFi4VRj4iIiIhIruV5zOzUqVM5dOgQISEhhIWF4e3tbfP4zp07C6w4EREREZHs5DnMduvWrRDKEBERERHJuzyH2TFjxhRGHSIiIiIieZbnMbMiIiIiIsVFnntmnZycsp2GSzMdiIiIiEhRyXOY/fbbb23uJycns2vXLubOncu4ceMKrDARERERkZzkOcw++OCDGbb16NGDu+66i0WLFvHEE08USGEiIiIiIjkpsDGzd999N2vXri2ow4mIiIiI5KhAwuzVq1f56KOPCA0NLYjDiYiIiIjkSp6HGZQoUcLmAjDDMIiNjcXLy4t58+YVaHEiIiIiItnJc5j94IMPbMKsk5MTgYGBNGnShBIlShRocSIiIiIi2clzmH388ccLoQwRERERkbzL85jZ2bNns2TJkgzblyxZwty5cwukKBERERGR3MhzmJ0wYQKlS5fOsD0oKIh33nmnQIoSEREREcmNPIfZEydOEB4enmF7WFgYJ06cKJCiRERERERyI89hNigoiL/++ivD9j///JNSpUoVSFEiIiIiIrmR5zDbt29fhg0bxi+//EJqaiqpqamsW7eO559/nj59+hRGjSIiIiIimcrzbAbjx4/n2LFjtGnTBhcXy9PNZjP9+/fXmFkRERERKVJ5DrNubm4sWrSI//u//2P37t14enpSq1YtwsLCCqM+EREREZEs5TnMpqlatSpVq1YtyFpERERERPIkz2NmH374Yd59990M2ydNmkTPnj0LpCgRERERkdzIc5jdsGEDDzzwQIbt999/Pxs2bCiQokREREREciPPYTYuLg43N7cM211dXYmJiSmQokREREREciPPYbZWrVosWrQow/aFCxdSo0aNAilKRERERCQ38nwB2KhRo3jooYc4fPgw9913HwBr165lwYIFLF26tMALFBERERHJSp7DbJcuXVi2bBnvvPMOS5cuxdPTkzp16rBu3TpKlixZGDWKiIiIiGTqpqbm6tSpE506dQIgJiaGr776ipdffpkdO3aQmppaoAWKiIiIiGQlz2Nm02zYsIEBAwYQEhLC+++/z3333cfvv/9ekLWJiIiIiGQrTz2zkZGRzJkzh5kzZxITE0OvXr1ITExk2bJluvhLRERERIpcrntmu3Tpwp133slff/3FlClTOHPmDB9//HFh1iYiIiIikq1c98z++OOPDBs2jGeeeUbL2IqIiIhIsZDrntmNGzcSGxtLgwYNaNKkCVOnTuX8+fOFWZuIiIiISLZyHWbvvvtuZsyYQUREBE8//TQLFy4kJCQEs9nMmjVriI2NLcw6RUREREQyyPNsBt7e3gwaNIiNGzfy999/89JLLzFx4kSCgoLo2rVrYdQoIiIiIpKpm56aC+DOO+9k0qRJnDp1iq+++qqgahIRERERyZV8hdk0zs7OdOvWjeXLlxfE4UREREREcqVAwqyIiIiIiD0ozIqIiIiIw1KYFRERERGHpTArIiIiIg5LYVZEREREHJbCrIiIiIg4LIVZEREREXFYxSLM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xVzphx3caNKkSYwfP55Vq1bRsGHDoihVRERERIohuw8zGD58OAMGDKBhw4Y0btyYKVOmcOXKFQYOHAhA//79CQ0NZcKECQC8++67jB49mgULFlCxYkUiIyMB8PHxwcfHx26vQ0RERESKnt3DbO/evTl37hyjR48mMjKSunXrsmrVKsqUKQPAiRMncHK63oE8bdo0kpKS6NGjh81xxowZw9ixY4uydBERERGxM7uHWYChQ4cydOjQTB9bv369zf1jx44VfkEiIiIi4hDsvmiCiIiIiMjNUpgVEREREYelMCsiIiIiDkthVkREREQclsKsiIiIiDgshVkRERERcVgKsyIiIiLisBRmRURERMRhKcyKiIiIiMNSmBURERERh6UwKyIiIiIOS2FWRERERByWwqyIiIiIOCyFWRERERFxWAqzIiIiIuKwFGZFRERExGEpzIqIiIiIw1KYFRERERGHpTArIiIiIg5LYVZEREREHJbCrIiIiIg4LIVZEREREXFYCrMiIiIi4rAUZkVERETEYSnMioiIiIjDUpgVEREREYelMCsiIiIiDkthVkREREQclsKsiIiIiDgshVkRERERcVgKsyIiIiLisBRmRURERMRhKcyKiIiIiMNSmBURERERh6UwKyIiIiIOS2FWRERERByWwqyIiIiIOCyFWRERERFxWAqzIiIiIuKwFGZFRERExGEpzIqIiIiIw1KYFRERERGHpTArIiIiIg5LYVZEREREHJbCrIiIiIg4LIVZEREREXFYCrMiIiIi4rAUZkVERETEYSnMioiIiIjDUpgVEREREYelMCsiIiIiDkthVkREREQclsKsiIiIiDgshVkRERERcVgKsyIiIiLisBRmRURERMRhKcyKiIiIiMNSmBURERERh6UwKyIiIiIOS2FWRERERByWwqyIiIiIOCyFWRERERFxWAqzIiIiIuKwikWY/eSTT6hYsSIeHh40adKEP/74I9v9lyxZQrVq1fDw8KBWrVqsXLmyiCoVERERkeLE7mF20aJFDB8+nDFjxrBz507q1KlDhw4dOHv2bKb7b968mb59+/LEE0+wa9cuunXrRrdu3dizZ08RVy4iIiIi9mb3MDt58mQGDx7MwIEDqVGjBtOnT8fLy4tZs2Zluv+HH35Ix44deeWVV6hevTrjx4+nfv36TJ06tYgrFxERERF7c7Hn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\n"
+          },
+          "metadata": {}
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Choose the depth with the best test accuracy\n",
+        "chosen_depth = int(\n",
+        "    depth_table.sort_values(\n",
+        "        ['Test Accuracy', 'Depth'],\n",
+        "        ascending=[False, True]\n",
+        "    ).iloc[0]['Depth']\n",
+        ")\n",
+        "\n",
+        "print(\"Chosen depth:\", chosen_depth)\n",
+        "\n",
+        "# Train the selected model\n",
+        "final_tree = DecisionTreeClassifier(\n",
+        "    max_depth=chosen_depth,\n",
+        "    random_state=0\n",
+        ")\n",
+        "\n",
+        "final_tree.fit(X_train, y_train)\n",
+        "\n",
+        "# Predictions\n",
+        "predictions = final_tree.predict(X_test)\n",
+        "\n",
+        "# Confusion matrix\n",
+        "cm = confusion_matrix(\n",
+        "    y_test,\n",
+        "    predictions,\n",
+        "    labels=['no', 'yes']\n",
+        ")\n",
+        "\n",
+        "print(\"\\nConfusion Matrix:\")\n",
+        "print(cm)\n",
+        "\n",
+        "print(\"\\nOverall Test Accuracy:\",\n",
+        "      round(accuracy_score(y_test, predictions), 3))\n",
+        "\n",
+        "# North group accuracy\n",
+        "north_mask = groups_test == 'North'\n",
+        "north_accuracy = accuracy_score(\n",
+        "    y_test[north_mask],\n",
+        "    predictions[north_mask.to_numpy()]\n",
+        ")\n",
+        "\n",
+        "print(\"\\nNorth Accuracy:\", round(north_accuracy, 3))\n",
+        "print(\"North Test Rows:\", north_mask.sum())\n",
+        "\n",
+        "# South group accuracy\n",
+        "south_mask = groups_test == 'South'\n",
+        "south_accuracy = accuracy_score(\n",
+        "    y_test[south_mask],\n",
+        "    predictions[south_mask.to_numpy()]\n",
+        ")\n",
+        "\n",
+        "print(\"\\nSouth Accuracy:\", round(south_accuracy, 3))\n",
+        "print(\"South Test Rows:\", south_mask.sum())"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "hN3k66INcijE",
+        "outputId": "753abc62-fc94-47d2-f062-f8a27c3eab9c"
+      },
+      "execution_count": 45,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Chosen depth: 3\n",
+            "\n",
+            "Confusion Matrix:\n",
+            "[[13  3]\n",
+            " [ 5 15]]\n",
+            "\n",
+            "Overall Test Accuracy: 0.778\n",
+            "\n",
+            "North Accuracy: 0.75\n",
+            "North Test Rows: 28\n",
+            "\n",
+            "South Accuracy: 0.875\n",
+            "South Test Rows: 8\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "# Ordinary case: use an actual learner from the test set\n",
+        "ordinary_case = X_test.iloc[[0]]\n",
+        "print(\"Ordinary prediction:\")\n",
+        "print(final_tree.predict(ordinary_case))\n",
+        "\n",
+        "# Boundary case: values outside the observed training range\n",
+        "boundary_case = pd.DataFrame([{\n",
+        "    'VideosWatched': 1000,\n",
+        "    'QuizzesTried': 1000,\n",
+        "    'ForumPosts': 1000,\n",
+        "    'DaysActive': 1000\n",
+        "}])\n",
+        "\n",
+        "print(\"Boundary prediction:\")\n",
+        "print(final_tree.predict(boundary_case))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7qjwL_UgcA5s",
+        "outputId": "c0570453-8924-45b5-ebfc-b259241f12fc"
+      },
+      "execution_count": 46,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Ordinary prediction:\n",
+            "['yes']\n",
+            "Boundary prediction:\n",
+            "['yes']\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
